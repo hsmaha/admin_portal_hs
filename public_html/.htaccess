@@ -1,0 +1,54 @@
+DirectoryIndex disabled
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # ----------------------------------------
+    # Handle Authorization Header
+    # ----------------------------------------
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # ----------------------------------------
+    # Handle Preflight OPTIONS (no forced response)
+    # ----------------------------------------
+    RewriteCond %{REQUEST_METHOD} =OPTIONS
+    RewriteRule ^(.*)$ - [L]
+
+    # ----------------------------------------
+    # Redirect Trailing Slash (if not folder)
+    # ----------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # ----------------------------------------
+    # Laravel Front Controller
+    # ----------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# ----------------------------------------
+# CORS (STRICT + SAFE)
+# ----------------------------------------
+<IfModule mod_headers.c>
+
+    # Allow ONLY this origin (no null, no wildcard)
+    SetEnvIfNoCase Origin "^https://hsconsultants\.net$" CORS_ORIGIN=$0
+
+    # Only set header if origin matched
+    Header always set Access-Control-Allow-Origin "%{CORS_ORIGIN}e" env=CORS_ORIGIN
+
+    Header always set Access-Control-Allow-Credentials "true"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+
+    # Important for caching proxies/CDN
+    Header always set Vary "Origin"
+
+</IfModule>

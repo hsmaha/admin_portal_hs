@@ -1,0 +1,1 @@
+export const incentiveTypes = [{ title: 'Student Incentive'}, { title: 'Push Up Bonus'}, { title: 'Excellent Performance'}, { title: 'Bonus'}, { title: 'Eidi'}, { title: 'Medical Insurance'}, { title: 'Other'}]

@@ -1,0 +1,21 @@
+export const SocialSources = [
+    "Referral",
+    "Instagram",
+    "Instagram*",
+    "Facebook",
+    "Facebook*",
+    "Linkedin",
+    "Youtube",
+    "Google",
+    "Friends and Family",
+    "SMS",
+    "Sign Board",
+    "HS Website",
+    "Visit Visa",
+    "Others",
+    // "WhatsApp (Self/Counselor)",
+    // "WhatsApp (Marketing)",
+    // // "Website",
+    // "Social Media/Facebook/Instagram/Tiktok",
+
+]
